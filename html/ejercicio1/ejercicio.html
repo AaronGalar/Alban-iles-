@@ -1,0 +1,50 @@
+<!--
+Crea un pagina HTML desde cero, recuerda respetar la estructura básica.
+● Modifica el tiltle
+● Incluye como minimo dos headings de distintos tamaños
+● Incluye dos parrafos (puedes rellenarlos con un lorem ipsum o con chat gpt)
+● Resalta partes de los parrafos con negrita y cursiva
+● Haz dos bloques separados con cada heading y parrafo
+● Incluye una imagen en uno de los bloques
+● Punto Extra! Incluye un elemento input de texto, captura su entrada con un script JS y añade el
+contenido en otro parrafo -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="./ejercicio.js"></script> 
+    <title>Quijote Website</title>
+  </head>
+  <body>
+    <div>
+      <h1>INTRODUCCIÓN</h1>
+      <p>
+        En un lugar de la Mancha,
+        <strong>de cuyo nombre no quiero acordarme,</strong> no ha mucho tiempo
+        que vivía un hidalgo de los de
+        <i>lanza en astillero, adarga antigua, rocín flaco y galgo corredor </i>
+      </p>
+    </div>
+
+    <div>
+      <h2>LOS MOLINOS</h2>
+
+      <p>
+        -Bien parece -respondió don Quijote- que no estás cursado en esto de las
+        aventuras: <strong>ellos son gigantes; </strong>y si tienes miedo,
+        quítate de ahí, y ponte en oración en el espacio que
+        <i> yo voy a entrar con ellos en fiera </i> y desigual batalla.
+      </p>
+      <img src="Don-Quijote.jpg" alt="Esta es una imagen de don Quijote" />
+    </div>
+<div>
+        <h3>¿Qué opinas del Quijote?</h3>
+        <input type="text" id="userInput" placeholder="Escribe tu opinión aquí">
+        <button onclick="mostrarOpinion()">Enviar</button>
+        <p id="output"></p>
+    </div>
+    
+  </body>
+</html>
