@@ -17,8 +17,6 @@ function isLeapYear(year) {
   if (typeof year !== "string") {
     return false;
   }
-  
-
 
   if ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {
     return true;
@@ -27,7 +25,7 @@ function isLeapYear(year) {
   }
 }
 
-console.log(isLeapYear(2028));
+console.log(isLeapYear());
 
 module.exports = {
   isLeapYear,
