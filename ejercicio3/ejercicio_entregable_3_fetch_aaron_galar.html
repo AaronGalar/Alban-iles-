@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script defer src="./ejercicio_entregable_3_fetch_aaron_galar.js"></script>
+    <title>Artículos con Fetch</title>
+  </head>
+  <body>
+    <h1>Consulta particular de Lorem Ipsum</h1>
+
+    <button type="button" onclick="mostrarArticulo1()">Artículo 1</button>
+    <br /><br />
+
+    <label for="selectorArticulo">Número de artículo:</label>
+    <input type="number" id="selectorArticulo" min="1" max="100" value="1" />
+    <button type="button" onclick="mostrarArticuloPorNumero()">
+      Buscar Artículo
+    </button>
+    <br /><br />
+
+    <button type="button" onclick="mostrarTodosLosArticulos()">
+      Todos los artículos
+    </button>
+
+    <hr />
+
+    <div id="contenedorArticulos"></div>
+  </body>
+</html>

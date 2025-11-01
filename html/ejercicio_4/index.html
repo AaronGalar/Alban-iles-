@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <title>Ejercicio: Refactorizar a HTML Semántico</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-container">
+     
+      <header>
+        <span class="site-title text-2xl font-bold">Blog No Semántico</span>
+      </header>
+
+     
+      <nav>
+        <ol reversed>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Artículos</a></li>
+          <li><a href="#">Sobre mí</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <article>
+               <span class="post-title">¿Qué es el HTML Semántico?</span>
+            <span class="post-meta block" >Publicado por Admin el 27 de Octubre, 2025</span>
+
+            <p>
+              El HTML semántico es crucial para la accesibilidad y el SEO.
+              Utilizar las etiquetas correctas ayuda a los navegadores,
+              buscadores y tecnologías asistivas a entender la estructura de tu
+              contenido.
+            </p>
+
+        
+         
+
+      
+       
+         
+            <figure>
+                 <img
+                src="https://placehold.co/600x300/a3e635/ffffff?text=HTML5+Tags"
+                alt="Diagrama de etiquetas HTML5"
+                />
+              <figcaption>Un ejemplo visual de etiquetas semánticas.</figcaption>
+
+            </figure>
+             
+            
+           
+
+            <p>
+              En lugar de usar divs genéricos para todo, deberíamos optar por
+              etiquetas como...
+            </p>
+
+            <section>
+                  <span class="section-title font-semibold block mb-2">Beneficios Principales</span >
+              <ol reversed>
+                <li>Mejora Accesibilidad</li>
+                <li>Optimiza SEO</li>
+                <li>Código más legible</li>
+              </ol>
+
+            </section>
+        </article> 
+            
+
+        <aside>
+             <span class="sidebar-title font-semibold block mb-2">Archivos</span>
+          <ol reversed>
+            <li><a href="#">Octubre 2025</a></li>
+            <li><a href="#">Septiembre 2025</a></li>
+          </ol>
+          <span class="sidebar-title font-semibold block mt-4 mb-2"
+            >Categorías</span
+          >
+          <ol reversed>
+            <li><a href="#">Web</a></li>
+            <li><a href="#">Tutoriales</a></li>
+          </ol>
+        
+
+        </aside>
+      </main> 
+         
+       
+      
+
+      
+      <footer>
+           <span
+          >© 2025 Blog No Semántico. Asegúrate de usar etiquetas
+          correctas.</span>
+
+      </footer>
+     
+      
+     
+
+  </body>
+</html>

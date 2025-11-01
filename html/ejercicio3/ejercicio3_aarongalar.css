@@ -1,0 +1,79 @@
+body {
+  background: #ffe6f0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 50px;
+}
+
+.contenedor {
+  background: #ffccdd;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+  width: 350px;
+}
+
+h1 {
+  color: #d81e5b;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+input[type="text"] {
+  width: 70%;
+  padding: 10px;
+  border: 2px solid #d81e5b;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+/*ESTADO FOCUS DEL INPUT (ANTES QUE HOVER) */
+input[type="text"]:focus {
+  border-color: #ff66a3;
+}
+
+button {
+  width: 25%;
+  padding: 10px;
+  background: #d81e5b;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ESTADO HOVER DEL BOTÓN */
+button:hover {
+  background: #ff66a3;
+}
+
+/* ESTADO ACTIVE DEL BOTÓN (DEBE IR DESPUÉS DE :HOVER) */
+button:active {
+  background: #b9154a;
+  transform: scale(0.97); /* efecto de pulsado */
+}
+
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 30px;
+}
+
+li {
+  background: #ffc0d1;
+  margin-bottom: 12px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  color: #70002f;
+}
+
+li:hover {
+  background: #ff99bb;
+}
+
+li:active {
+  background: #ff80aa;
+}

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cron√≥metro</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-container {
+    align-self: flex-start;
+    margin-bottom: 20px;
+    margin-left: 20px;
+  }
+
+  #timer {
+    font-size: 200px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .red {
+    color: red;
+  }
+
+  .orange {
+    color: #ff9100;
+  }
+
+  .button-container {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .button-container button {
+    font-size: 20px;
+    background-color: #000000;
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+  }
+
+  .button-container button.selected {
+    color: black;
+    background-color: #ffde58;
+  }
+
+  .button-container button.pressed {
+    filter: brightness(80%);
+  }
+
+</style>
+</head>
+<body onload="setTimer(0)">
+
+<div class="logo-container">
+  <img src="logo.jpeg" alt="Imagen" style="width: 350px;">
+</div>
+
+<div class="button-container">
+  <button onclick="resetTimer(); setTimer(4, 'boton1')" id="boton1">Intro AF (4 min)</button>
+  <button onclick="resetTimer(); setTimer(5, 'boton3')" id="boton3">1 Ref AF (5 min)</button>
+  <button onclick="resetTimer(); setTimer(5, 'boton5')" id="boton5">2 Ref AF (5 min)</button>
+  <button onclick="resetTimer(); setTimer(3, 'boton7')" id="boton7">Conclusiones EC (3 min)</button>
+  <button onclick="resetTimer(); setTimer(4, 'boton2')" id="boton2">Intro EC (4 min)</button>
+  <button onclick="resetTimer(); setTimer(5, 'boton4')" id="boton4">1 Ref EC (5 min)</button>
+  <button onclick="resetTimer(); setTimer(5, 'boton6')" id="boton6">2 Ref EC (5 min)</button>
+  <button onclick="resetTimer(); setTimer(3, 'boton8')" id="boton8">Conclusiones AF (3 min)</button>
+</div>
+
+<div id="timer" class=""></div>
+
+<div class="button-container" style="display: flex;">
+  <button onclick="buttonPressEffect('startBtn'); startTimer()" id="startBtn">Iniciar</button>
+  <button onclick="buttonPressEffect('stopBtn'); stopTimer()" id="stopBtn">Parar</button>
+  <button onclick="buttonPressEffect('resetBtn'); resetTimer()" id="resetBtn">Reiniciar</button>
+</div>
+
+<script>
+var timer;
+var timerRunning = false;
+var minutes = 0;
+var seconds = 0;
+var totalTime = 0;
+var lastSetMinutes = 0;
+
+function setTimer(duration, buttonId) {
+  minutes = duration;
+  lastSetMinutes = duration;
+  seconds = 0;
+  totalTime = minutes * 60;
+  updateDisplay();
+  document.querySelectorAll('.button-container button').forEach(btn => btn.classList.remove('selected'));
+  document.getElementById(buttonId).classList.add('selected');
+}
+
+function startTimer() {
+  if (!timerRunning) {
+    timer = setInterval(updateTimer, 1000);
+    timerRunning = true;
+  }
+}
+
+function stopTimer() {
+  clearInterval(timer);
+  timerRunning = false;
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  minutes = lastSetMinutes;
+  seconds = 0;
+  timerRunning = false;
+  totalTime = minutes * 60;
+  document.getElementById("timer").classList.remove("red", "orange");
+  updateDisplay();
+}
+
+function updateTimer() {
+  if (totalTime <= -20) {
+    clearInterval(timer);
+    alert("°Tiempo terminado!");
+    return;
+  }
+  if (totalTime <= 15 && totalTime > 0) {
+    document.getElementById("timer").classList.add("orange");
+  } else {
+    document.getElementById("timer").classList.remove("orange");
+  }
+  if (totalTime <= 0) {
+    document.getElementById("timer").classList.add("red");
+  } else {
+    document.getElementById("timer").classList.remove("red");
+  }
+
+  totalTime--;
+  minutes = Math.floor(Math.abs(totalTime) / 60);
+  seconds = Math.abs(totalTime) % 60;
+  updateDisplay();
+}
+
+function updateDisplay() {
+  var displayMinutes = minutes < 10 ? "0" + minutes : minutes;
+  var displaySeconds = seconds < 10 ? "0" + seconds : seconds;
+  document.getElementById("timer").innerHTML = (totalTime < 0 ? "-" : "") + displayMinutes + ":" + displaySeconds;
+}
+
+function buttonPressEffect(buttonId) {
+  var button = document.getElementById(buttonId);
+  button.classList.add("pressed");
+  setTimeout(function() {
+    button.classList.remove("pressed");
+  }, 100);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Histodle - Wordle de Historia</title>
+  <script defer src="proyecto.js"></script>
+</head>
+<body>
+  <h2>Histodle (palabras de 5 letras)</h2>
+
+  <p>
+    <strong>Bienvenid@ al Histodle </strong><br>
+    Adivina una palabra de 5 letras relacionada con la historia:<br>
+    puede ser: un personaje, civilización, idea o lugar histórico.<br>
+    Tienes 6 intentos. Por cada letra acertada en su lugar verás la letra, el resto será "-".<br>
+    Pulsa <em>Intentar</em> o dale a Enter tras escribir tu palabra.<br>
+    ¡Demuestra que sabes más historia de lo que crees!
+  </p>
+
+  <input id="entrada" maxlength="5" autofocus>
+  <button onclick="comprobar()">Intentar</button>
+
+  <div id="historial"></div>
+
+ 
+  
+</body>
+</html>
