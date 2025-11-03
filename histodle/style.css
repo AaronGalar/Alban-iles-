@@ -1,0 +1,118 @@
+/* Estilos generales */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f4f9;
+  color: #222;
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Título y texto */
+h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+p {
+  max-width: 600px;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Entrada y botón */
+.entrada-container {
+  margin: 1.5rem 0;
+}
+
+input {
+  font-size: 1.2rem;
+  padding: 0.5rem;
+  width: 150px;
+  text-transform: uppercase;
+  border: 2px solid #888;
+  border-radius: 6px;
+  outline: none;
+  text-align: center;
+}
+
+input:focus {
+  border-color: #0078d7;
+}
+
+button {
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  margin-left: 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #0078d7;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background-color: #005fa3;
+}
+
+/* Tablero tipo Wordle */
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(5, 60px);
+  grid-template-rows: repeat(6, 60px);
+  gap: 10px;
+}
+
+.celda {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #3a3a3c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: white;
+  background: #121213;
+}
+
+/* Colores tipo Wordle */
+.correcta {
+  background-color: #538d4e;
+  border-color: #538d4e;
+}
+
+.casi {
+  background-color: #b59f3b;
+  border-color: #b59f3b;
+}
+
+.incorrecta {
+  background-color: #3a3a3c;
+  border-color: #3a3a3c;
+}
+
+/* Historial */
+#historial {
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#historial div {
+  font-family: monospace;
+  margin: 0.3rem 0;
+  padding: 0.3rem;
+  background: #f0f0f0;
+  border-radius: 4px;
+}

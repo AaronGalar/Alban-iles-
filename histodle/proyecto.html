@@ -1,28 +1,31 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>Histodle - Wordle de Historia</title>
-  <script defer src="proyecto.js"></script>
-</head>
-<body>
-  <h2>Histodle (palabras de 5 letras)</h2>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Histodle - Wordle de Historia</title>
+    <script defer src="proyecto.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>Histodle (palabras de 5 letras)</h2>
 
-  <p>
-    <strong>Bienvenid@ al Histodle </strong><br>
-    Adivina una palabra de 5 letras relacionada con la historia:<br>
-    puede ser: un personaje, civilización, idea o lugar histórico.<br>
-    Tienes 6 intentos. Por cada letra acertada en su lugar verás la letra, el resto será "-".<br>
-    Pulsa <em>Intentar</em> o dale a Enter tras escribir tu palabra.<br>
-    ¡Demuestra que sabes más historia de lo que crees!
-  </p>
+    <p>
+      <strong>Bienvenid@ al Histodle</strong><br />
+      Adivina una palabra de 5 letras relacionada con la historia:<br />
+      Puede ser un personaje, civilización, idea o lugar histórico.<br />
+      Tienes 6 intentos.<br />
+      Pulsa <em>Intentar</em> o presiona <kbd>Enter</kbd> tras escribir tu palabra.
+    </p>
 
-  <input id="entrada" maxlength="5" autofocus>
-  <button onclick="comprobar()">Intentar</button>
+    <div class="entrada-container">
+      <input id="entrada" maxlength="5" autofocus />
+      <button onclick="comprobar()">Intentar</button>
+    </div>
 
-  <div id="historial"></div>
+    <div class="tablero" id="tablero">
+      <!-- Las celdas se generan con JS -->
+    </div>
 
- 
-  
-</body>
+    <div id="historial"></div>
+  </body>
 </html>
